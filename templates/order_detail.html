@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Заказ №{{ order.id }}{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>Заказ №{{ order.id }}</h1>
+  </div>
+  <section class="card">
+    <p><strong>Покупатель:</strong> {{ order.full_name }} ({{ order.email }})</p>
+    <p><strong>Адрес:</strong> {{ order.city }}, {{ order.region }}</p>
+    <p><strong>Статус:</strong> {{ order.status }}</p>
+    <p><strong>Сумма:</strong> {{ "%.2f"|format(order.total) }} руб.</p>
+    <p><strong>Создан:</strong> {{ order.created_at }}</p>
+  </section>
+  <table>
+    <thead>
+      <tr>
+        <th>Товар</th>
+        <th>Цена</th>
+        <th>Количество</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ "%.2f"|format(item.price) }} руб.</td>
+          <td>{{ item.quantity }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="{{ url_for('order_update_status', order_id=order.id) }}" class="inline-form">
+    <select name="status">
+      {% for status in order_statuses %}
+        <option value="{{ status }}" {% if order.status == status %}selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Обновить статус</button>
+  </form>
+  <form method="post" action="{{ url_for('order_delete', order_id=order.id) }}">
+    <button type="submit" class="danger">Удалить заказ</button>
+  </form>
+{% endblock %}

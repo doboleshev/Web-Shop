@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>{{ title }}</h1>
+  </div>
+  {% if errors %}
+    <div class="flash error">
+      {% for error in errors %}<div>{{ error }}</div>{% endfor %}
+    </div>
+  {% endif %}
+  <form method="post" class="stack card-form">
+    <label>Название <input name="name" value="{{ product.name or '' }}" required></label>
+    <label>Категория <input name="category" value="{{ product.category or '' }}" required></label>
+    <label>Цена, руб. <input name="price" value="{{ product.price if product.price is not none else '' }}" required></label>
+    <label>Остаток <input name="stock" type="number" value="{{ product.stock if product.stock is not none else 0 }}" required></label>
+    <label>Описание <textarea name="description">{{ product.description or '' }}</textarea></label>
+    <button type="submit">Сохранить</button>
+  </form>
+{% endblock %}

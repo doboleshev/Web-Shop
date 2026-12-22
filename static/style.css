@@ -1,0 +1,122 @@
+:root {
+  --bg: #f3efe6;
+  --card: #fffdf8;
+  --ink: #1d2a33;
+  --muted: #5c6b73;
+  --accent: #1f4e79;
+  --danger: #9b2c2c;
+  --line: #e4dccb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 28px;
+  background: var(--accent);
+  color: white;
+}
+
+.brand {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+nav a, .page a { color: inherit; }
+nav a { color: white; text-decoration: none; }
+
+.page { padding: 24px 28px 48px; }
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+h1, h2 { margin: 0 0 8px; }
+.muted { color: var(--muted); }
+.price { font-size: 20px; font-weight: 700; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card, .card-form, table, .flash {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.card, .card-form { padding: 18px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.actions, .inline-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+}
+
+label { display: grid; gap: 6px; }
+
+input, select, textarea, button, .button {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+button, .button {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button.danger { background: var(--danger); }
+
+.flashes { display: grid; gap: 8px; margin-bottom: 16px; }
+.flash { padding: 12px 14px; }
+.flash.success { border-color: #8fbc8f; }
+.flash.error { border-color: #d9a0a0; }

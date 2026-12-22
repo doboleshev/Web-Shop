@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Товары{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>Товары</h1>
+    <a class="button" href="{{ url_for('product_create') }}">Добавить товар</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Категория</th>
+        <th>Цена</th>
+        <th>Склад</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+        <tr>
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ "%.2f"|format(product.price) }} руб.</td>
+          <td>{{ product.stock }}</td>
+          <td class="actions">
+            <a href="{{ url_for('product_edit', product_id=product.id) }}">Изменить</a>
+            <form method="post" action="{{ url_for('product_delete', product_id=product.id) }}">
+              <button type="submit" class="danger">Удалить</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Витрина{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>Витрина</h1>
+    <p>Выберите товары и оформите заказ. Данные хранятся в SQLite.</p>
+  </div>
+  <div class="grid">
+    {% for product in products %}
+      <article class="card">
+        <p class="muted">{{ product.category }}</p>
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <p class="price">{{ "%.2f"|format(product.price) }} руб.</p>
+        <p class="muted">На складе: {{ product.stock }}</p>
+        {% if product.stock > 0 %}
+          <form method="post" action="{{ url_for('cart_add', product_id=product.id) }}" class="inline-form">
+            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+            <button type="submit">В корзину</button>
+          </form>
+        {% else %}
+          <p class="muted">Нет в наличии</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>Корзина</h1>
+  </div>
+  {% if items %}
+    <table>
+      <thead>
+        <tr>
+          <th>Товар</th>
+          <th>Цена</th>
+          <th>Количество</th>
+          <th>Сумма</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ "%.2f"|format(item.product.price) }} руб.</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ "%.2f"|format(item.line_total) }} руб.</td>
+            <td>
+              <form method="post" action="{{ url_for('cart_remove', product_id=item.product.id) }}">
+                <button type="submit" class="danger">Убрать</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="price">Итого: {{ "%.2f"|format(total) }} руб.</p>
+    <form method="post" action="{{ url_for('cart_checkout') }}" class="stack">
+      <label>
+        Покупатель
+        <select name="customer_id" required>
+          <option value="">Выберите покупателя</option>
+          {% for customer in customers %}
+            <option value="{{ customer.id }}">{{ customer.full_name }} — {{ customer.email }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Оформить заказ</button>
+    </form>
+  {% else %}
+    <p>Корзина пуста. <a href="{{ url_for('catalog') }}">Вернуться на витрину</a></p>
+  {% endif %}
+{% endblock %}

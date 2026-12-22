@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Покупатели{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>Покупатели</h1>
+    <a class="button" href="{{ url_for('customer_create') }}">Добавить покупателя</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>ФИО</th>
+        <th>Email</th>
+        <th>Телефон</th>
+        <th>Город</th>
+        <th>Регион</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for customer in customers %}
+        <tr>
+          <td>{{ customer.id }}</td>
+          <td>{{ customer.full_name }}</td>
+          <td>{{ customer.email }}</td>
+          <td>{{ customer.phone }}</td>
+          <td>{{ customer.city }}</td>
+          <td>{{ customer.region }}</td>
+          <td class="actions">
+            <a href="{{ url_for('customer_edit', customer_id=customer.id) }}">Изменить</a>
+            <form method="post" action="{{ url_for('customer_delete', customer_id=customer.id) }}">
+              <button type="submit" class="danger">Удалить</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
